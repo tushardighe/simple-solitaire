@@ -185,7 +185,7 @@ private fun CardView(
             .drawWithCache {
                 if (placed.faceUp) {
                     val rankPx = CardFace.rankPx(placed.strip / unit).roundToInt().toFloat()
-                    val rank = measurer.measure(card.label, s.text(rankPx, color = CardFace.colourOf(card.suit), lineHeight = 1f))
+                    val rank = measurer.measure(card.label, s.text(rankPx, color = CardFace.marksOf(card.suit, suggested), lineHeight = 1f))
                     onDrawBehind { drawFront(card.suit, rank, rankPx, placed.strip, suggested, unit) }
                 } else {
                     onDrawBehind { drawBack(suggested, unit) }

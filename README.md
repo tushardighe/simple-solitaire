@@ -1,6 +1,6 @@
 # Simple Solitaire
 
-Klondike solitaire for an 88-year-old with low vision: jumbo cards, suits in red and black, cards that move themselves when tapped, and only deals that can be won.
+Klondike solitaire for an 88-year-old with low vision: jumbo cards, red suits on white cards and black suits on dark cards, cards that move themselves when tapped, and only deals that can be won.
 
 An Android tablet app, landscape only, in Kotlin and Jetpack Compose. The full requirements are in
 [docs/solitaire-prd.md](docs/solitaire-prd.md).

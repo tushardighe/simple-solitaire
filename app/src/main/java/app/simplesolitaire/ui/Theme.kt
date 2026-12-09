@@ -29,7 +29,7 @@ object Palette {
     val Ground = Color(0xFFFFF0F5)
     val Ink = Color(0xFF3D1029)
 
-    /** Hearts and diamonds, and the rank on their cards. Spades and clubs are [Ink]. */
+    /** Hearts and diamonds, and the rank on their white cards. Spades and clubs are white on [Ink]. */
     val RedSuit = Color(0xFFD0021B)
     val SecondaryText = Color(0xFF5C2A44)
     val SoftLine = Color(0xFFC99BB0)

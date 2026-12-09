@@ -18,8 +18,9 @@ import app.simplesolitaire.engine.Suit
 /**
  * How cards are drawn (PRD 5.2). Sizes are mockup pixels times `unit`, the size of one of them.
  *
- * Suits are told apart by shape and by colour, as on a printed pack: spades and clubs are ink,
- * hearts and diamonds are red, and the rank is in its suit's colour.
+ * The two colours of suit are told apart by the whole card, so that it reads by brightness alone:
+ * spades and clubs are dark cards with white marks, hearts and diamonds are white cards with red
+ * marks. A column of alternating colours is a column of dark and light stripes.
  */
 object CardFace {
 
@@ -35,8 +36,18 @@ object CardFace {
 
     const val RANK_PX = 50f
 
-    /** Red for hearts and diamonds, ink for spades and clubs. */
-    fun colourOf(suit: Suit): Color = if (suit.hollow) Palette.RedSuit else Palette.Ink
+    /** Spades and clubs are the dark cards. */
+    private fun dark(suit: Suit): Boolean = !suit.hollow
+
+    /**
+     * The colour of the rank and the suit shape: red on a white card, white on a dark card. A
+     * [suggested] card is yellow whatever its suit, so a dark suit's marks are ink on it.
+     */
+    fun marksOf(suit: Suit, suggested: Boolean): Color = when {
+        !dark(suit) -> Palette.RedSuit
+        suggested -> Palette.Ink
+        else -> Palette.White
+    }
 
     /**
      * The size of the corner rank for a card of which [stripPx] mockup pixels show. It is 50 down
@@ -47,7 +58,25 @@ object CardFace {
 
     /** A face-up card. [suggested] is Help me's card: yellow with a thicker border (PRD 5.6). */
     fun DrawScope.drawFront(suit: Suit, rank: TextLayoutResult, rankPx: Float, strip: Float, suggested: Boolean, unit: Float) {
-        plate(if (suggested) Palette.Strong else Palette.White, border = (if (suggested) 8 else 4) * unit, unit)
+        val fill = when {
+            suggested -> Palette.Strong
+            dark(suit) -> Palette.Ink
+            else -> Palette.White
+        }
+        plate(fill, border = (if (suggested) 8 else 4) * unit, unit)
+        if (fill == Palette.Ink) {
+            // A white line just inside the edge, so that dark cards lying side by side or on
+            // one another stay separate cards.
+            val inset = 7 * unit
+            drawRoundRect(
+                color = Palette.White,
+                topLeft = Offset(inset, inset),
+                size = Size(size.width - 2 * inset, size.height - 2 * inset),
+                cornerRadius = CornerRadius(9 * unit),
+                style = Stroke(2 * unit),
+            )
+        }
+        val marks = marksOf(suit, suggested)
 
         // The strip along the top is what stays visible under the next card: the rank, with the
         // suit beside it, centred in whatever of the card shows.
@@ -56,10 +85,10 @@ object CardFace {
         val left = 14 * unit
         drawText(rank, topLeft = Offset(left, centre - rank.size.height / 2f))
         val small = 40 * unit * shrink
-        suit(suit, Offset(left + rank.size.width + 6 * unit * shrink, centre - small / 2), small, stroke = 2.6f)
+        suit(suit, marks, Offset(left + rank.size.width + 6 * unit * shrink, centre - small / 2), small, stroke = 2.6f)
 
         val large = 84 * unit
-        suit(suit, Offset((size.width - large) / 2, size.height - 16 * unit - large), large, stroke = 2.2f)
+        suit(suit, marks, Offset((size.width - large) / 2, size.height - 16 * unit - large), large, stroke = 2.2f)
     }
 
     /**
@@ -103,14 +132,13 @@ object CardFace {
     }
 
     /** The mockup draws each shape in a 26-unit box, the 24-unit square with one unit all round. */
-    private fun DrawScope.suit(suit: Suit, topLeft: Offset, side: Float, stroke: Float) {
+    private fun DrawScope.suit(suit: Suit, colour: Color, topLeft: Offset, side: Float, stroke: Float) {
         val path = shapes.getValue(suit)
         val k = side / 26f
         withTransform({
             translate(topLeft.x + k, topLeft.y + k)
             scale(k, k, pivot = Offset.Zero)
         }) {
-            val colour = colourOf(suit)
             drawPath(path, colour)
             drawPath(path, colour, style = Stroke(stroke, join = StrokeJoin.Round))
         }

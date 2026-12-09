@@ -6,7 +6,7 @@ A standalone app: it shares no code, data, settings or files with any other app,
 
 ## 1. Purpose
 
-Klondike solitaire for an 88-year-old with low vision. Jumbo cards, suits in red and black, cards that move themselves when tapped, and only deals that can be won.
+Klondike solitaire for an 88-year-old with low vision. Jumbo cards, red suits on white cards and black suits on dark cards, cards that move themselves when tapped, and only deals that can be won.
 
 ## 2. Design rules
 
@@ -64,10 +64,10 @@ Padding 40. Seven equal columns with 14 px gaps (each about 156 wide). Row gap 1
 
 ### 5.2 Cards
 
-- Size: one column wide, 206 high. White, 4 px `#3D1029` border, radius 16.
+- Size: one column wide, 206 high. 4 px `#3D1029` border, radius 16. White or dark, by suit (below).
 - Top-left: the rank (A, 2 to 10, J, Q, K) at 50 px, weight 900, with the suit shape (40 px) beside it. This strip is what stays visible when cards overlap.
 - Bottom centre: the suit shape again at 84 px.
-- **Suits are told apart by shape and by colour, as on a printed pack.** Spades and clubs are solid `#3D1029`. Hearts and diamonds are solid red, `#D0021B`. The rank text on a card is the colour of its suit. An earlier version drew hearts and diamonds as hollow dark outlines with no red; that made the alternating rule too hard to follow in play and was dropped.
+- **The two colours of suit are told apart by the whole card, light or dark, so that it reads by brightness alone.** Hearts and diamonds are white cards with the rank and suit shape in solid red, `#D0021B`. Spades and clubs are dark cards: filled `#3D1029`, with the rank and suit shape in solid white and a 2 px white line inset 6 px, which keeps neighbouring dark cards apart. A column of alternating colours is a column of light and dark stripes. Two earlier versions were dropped: hearts and diamonds as hollow dark outlines made the alternating rule too hard to follow in play, and red against dark marks on white cards for all four suits could not be told apart by the player.
 - Suit shapes, as SVG paths on a 24 unit square:
   - Spade: `M12 2C7 8 3 11 3 15a4.5 4.5 0 0 0 8 2.8V22h2v-4.2A4.5 4.5 0 0 0 21 15c0-4-4-7-9-13z`
   - Heart: `M12 21C5 15 2 11.5 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 3.5-3 7-10 13z`
@@ -82,7 +82,7 @@ Padding 40. Seven equal columns with 14 px gaps (each about 156 wide). Row gap 1
 Standard Klondike:
 
 - Seven columns of 1 to 7 cards, the last card of each face up. The remaining 24 cards form the face-down pile.
-- In the columns, cards build downward in alternating colour: a red card on a black card or a black card on a red card, one rank lower. Only a King may go on an empty column.
+- In the columns, cards build downward in alternating colour: a red (light) card on a black (dark) card or a black card on a red card, one rank lower. Only a King may go on an empty column.
 - Home piles build upward from Ace to King in one suit.
 - The face-down pile turns **one card at a time**. When it is empty, tapping its place turns the turned-up pile back over. There is no limit on the number of times through.
 - When a face-down card in a column is uncovered, it turns face up by itself.
@@ -115,7 +115,7 @@ A winnable deal can still be played into a corner. Section 5.6 and 5.7 handle th
 
 One tap suggests the next move without making it:
 
-- The suggested card turns `#FFD166` with an 8 px `#3D1029` border, and the headline reads "Try this card."
+- The suggested card turns `#FFD166` with an 8 px `#3D1029` border, and the headline reads "Try this card." A dark card turns yellow too, its rank and suit shape in `#3D1029` while it is suggested.
 - Or the face-down pile gets the same treatment with "Turn over a new card."
 
 How the suggestion is chosen:
@@ -243,7 +243,7 @@ Portrait layout, dragging cards, draw-three, scoring, timers, move counters, oth
 1. The app stays in landscape however the tablet is held.
 2. Tapping a card that can go home sends it home. Tapping a card in the middle of a face-up run moves it and the cards on it together.
 3. Tapping a card with no legal move shows the nudge and the message, and nothing else changes.
-4. Hearts and diamonds are red and spades and clubs are dark on every card, at both sizes of suit shape, and each card's rank is the colour of its suit.
+4. Hearts and diamonds are white cards with red marks and spades and clubs are dark cards with white marks, at both sizes of suit shape, and each card's rank is the colour of its suit shape. A dark face-up card is never mistaken for a face-down card.
 5. Starting 20 new games and following Help me on every move from the first wins all 20.
 6. In a test position known to be unwinnable, Help me shows the "stuck" message and highlights Undo.
 7. Undo steps back through moves, turned cards and turning the pile over.
