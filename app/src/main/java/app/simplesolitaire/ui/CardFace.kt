@@ -64,15 +64,16 @@ object CardFace {
             else -> Palette.White
         }
         plate(fill, border = (if (suggested) 8 else 4) * unit, unit)
+        val shrink = rankPx / RANK_PX
         if (fill == Palette.Ink) {
             // A white line just inside the edge, so that dark cards lying side by side or on
-            // one another stay separate cards.
-            val inset = 7 * unit
+            // one another stay separate cards. It moves out with a shrunk rank, to stay clear of it.
+            val inset = (4 + 3 * shrink) * unit
             drawRoundRect(
                 color = Palette.White,
                 topLeft = Offset(inset, inset),
                 size = Size(size.width - 2 * inset, size.height - 2 * inset),
-                cornerRadius = CornerRadius(9 * unit),
+                cornerRadius = CornerRadius(16 * unit - inset),
                 style = Stroke(2 * unit),
             )
         }
@@ -80,7 +81,6 @@ object CardFace {
 
         // The strip along the top is what stays visible under the next card: the rank, with the
         // suit beside it, centred in whatever of the card shows.
-        val shrink = rankPx / RANK_PX
         val centre = minOf(34.75f * unit, 4 * unit + (strip - 4 * unit) / 2)
         val left = 14 * unit
         drawText(rank, topLeft = Offset(left, centre - rank.size.height / 2f))
